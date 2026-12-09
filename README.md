@@ -1,5 +1,8 @@
 # ⚡ Black Friday E-Commerce Cloud Cascading Failure Simulator
 
+🌐 **Live Interactive Demo**: https://smilingstar12080409.github.io/cloud-cascading-failure-simulator/  
+🎬 **Watch the Video Walkthrough on YouTube**: https://www.youtube.com/watch?v=GS4ffuH3K38
+
 An interactive, zero-dependency 4-tier cloud architecture simulator built to visualize **how a single slow database triggers a retry storm and takes down an entire microservice platform** — and how **Circuit Breakers** and **Exponential Backoff with Jitter** contain the blast radius.
 
 ## 🏗 Simulated 4-Tier Architecture
