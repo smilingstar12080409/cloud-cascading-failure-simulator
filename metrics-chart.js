@@ -56,8 +56,8 @@ class LiveMetricChart {
       maxY = Math.ceil(peak * 1.15);
     }
 
-    // Subtle horizontal grid
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+    // Subtle horizontal grid + crisp Y-axis scale labels
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
     ctx.lineWidth = 1;
     for (let i = 1; i <= 3; i++) {
       const y = (height / 4) * i;
@@ -67,12 +67,23 @@ class LiveMetricChart {
       ctx.stroke();
     }
 
+    ctx.save();
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`${Math.round(maxY)}${this.unit}`, 4, 3);
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`0${this.unit}`, 4, height - 2);
+    ctx.restore();
+
     // Threshold dashed guide
     if (this.dangerThreshold !== null && this.dangerThreshold < maxY) {
       const ty = height - ((this.dangerThreshold - this.minVal) / (maxY - this.minVal)) * height;
       ctx.save();
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.48)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(0, ty);
       ctx.lineTo(width, ty);
@@ -89,7 +100,7 @@ class LiveMetricChart {
     for (let i = 0; i < data.length; i++) {
       const x = i * stepX;
       const norm = Math.max(0, Math.min(1, (data[i] - this.minVal) / (maxY - this.minVal)));
-      const y = height - norm * (height - 8) - 4;
+      const y = height - norm * (height - 10) - 5;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -98,24 +109,28 @@ class LiveMetricChart {
     ctx.closePath();
 
     const grad = ctx.createLinearGradient(0, 0, 0, height);
-    grad.addColorStop(0, `${strokeColor}44`);
-    grad.addColorStop(1, `${strokeColor}02`);
+    grad.addColorStop(0, `${strokeColor}58`);
+    grad.addColorStop(1, `${strokeColor}05`);
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Line stroke
+    // Bold glowing line stroke
     ctx.beginPath();
     for (let i = 0; i < data.length; i++) {
       const x = i * stepX;
       const norm = Math.max(0, Math.min(1, (data[i] - this.minVal) / (maxY - this.minVal)));
-      const y = height - norm * (height - 8) - 4;
+      const y = height - norm * (height - 10) - 5;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
+    ctx.save();
     ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.8;
+    ctx.shadowColor = strokeColor;
+    ctx.shadowBlur = 8;
     ctx.lineJoin = 'round';
     ctx.stroke();
+    ctx.restore();
   }
 }
 

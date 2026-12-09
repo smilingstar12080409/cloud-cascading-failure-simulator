@@ -78,13 +78,13 @@
 
       this.engine = new TopologyEngine(document.getElementById('topologyCanvas'));
       this.chartRps = new LiveMetricChart(document.getElementById('chartRps'), {
-        maxVal: 500, autoScale: true, color: '#38bdf8', warnThreshold: 240, dangerThreshold: 340,
+        maxVal: 500, autoScale: true, color: '#38bdf8', warnThreshold: 240, dangerThreshold: 340, unit: '',
       });
       this.chartLatency = new LiveMetricChart(document.getElementById('chartLatency'), {
-        maxVal: 1600, autoScale: true, color: '#22c55e', warnThreshold: 320, dangerThreshold: 750,
+        maxVal: 1600, autoScale: true, color: '#22c55e', warnThreshold: 320, dangerThreshold: 750, unit: 'ms',
       });
       this.chartError = new LiveMetricChart(document.getElementById('chartError'), {
-        maxVal: 100, autoScale: false, color: '#22c55e', warnThreshold: 15, dangerThreshold: 40,
+        maxVal: 100, autoScale: false, color: '#22c55e', warnThreshold: 15, dangerThreshold: 40, unit: '%',
       });
 
       this.bindUI();

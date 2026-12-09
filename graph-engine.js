@@ -107,10 +107,10 @@
         // Zone Header Tag
         ctx.setLineDash([]);
         ctx.fillStyle = z.labelColor || '#64748b';
-        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillText(z.label, x + 12, y + 10);
+        ctx.fillText(z.label, x + 12, y + 9);
         ctx.restore();
       }
     }
@@ -453,22 +453,22 @@
 
         // Service Title & Sub-meta
         ctx.fillStyle = '#f8fafc';
-        ctx.font = '700 11.5px "Inter", sans-serif';
+        ctx.font = '700 13px "Inter", sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillText(n.label, left + 36, top + 11);
+        ctx.fillText(n.label, left + 36, top + 9);
 
         ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 9.5px "JetBrains Mono", monospace';
-        ctx.fillText(n.subMeta || '', left + 36, top + 26);
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillText(n.subMeta || '', left + 36, top + 25);
 
         // Utilization progress bar (bottom half of card)
         const barX = left + 10;
-        const barY = top + n.h - 16;
-        const barW = n.w - 56;
-        const barH = 5;
+        const barY = top + n.h - 15;
+        const barW = n.w - 64;
+        const barH = 5.5;
 
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
         ctx.beginPath();
         ctx.roundRect(barX, barY, barW, barH, 3);
         ctx.fill();
@@ -484,7 +484,7 @@
 
         // Right-aligned live metric readout
         ctx.fillStyle = color;
-        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         ctx.fillText(n.metricText, left + n.w - 10, barY + barH / 2);
