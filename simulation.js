@@ -358,7 +358,7 @@
       errEl.textContent = `${s.errorRate.toFixed(1)}%`;
       errEl.style.color = s.errorRate > 40 ? '#ef4444' : s.errorRate > 12 ? '#f59e0b' : '#22c55e';
 
-      // Business Impact Readouts
+      // Business Impact Readouts (rounded to $500 to prevent visual flicker)
       const ordEl = document.getElementById('bizOrders');
       const lossEl = document.getElementById('bizLoss');
       const revPill = document.getElementById('revPill');
@@ -366,19 +366,20 @@
       ordEl.textContent = `${Math.round(s.ordersPerSec)}/s`;
       ordEl.style.color = s.ordersPerSec < 8 ? '#ef4444' : '#22c55e';
 
-      if (s.revLossPerMin > 500) {
-        const lossStr = `-$${Math.round(s.revLossPerMin).toLocaleString()}/min`;
-        lossEl.textContent = lossStr;
+      const smoothLoss = Math.round(s.revLossPerMin / 500) * 500;
+      if (smoothLoss >= 500) {
+        const lossStr = `-$${smoothLoss.toLocaleString()}/m`;
+        lossEl.textContent = `-$${smoothLoss.toLocaleString()}/min`;
         lossEl.style.color = s.cbState === 'OPEN' ? '#f59e0b' : '#ef4444';
         revPill.className = 'revenue-pill losing';
         revPill.textContent = s.cbState === 'OPEN'
-          ? `DEGRADED: ${lossStr} (Storefront Alive)`
-          : `OUTAGE LOSS: ${lossStr}`;
+          ? `DEGRADED ${lossStr}`
+          : `OUTAGE ${lossStr}`;
       } else {
         lossEl.textContent = '$0/min';
         lossEl.style.color = '#22c55e';
         revPill.className = 'revenue-pill';
-        revPill.textContent = `REVENUE FLOW: HEALTHY`;
+        revPill.textContent = `REVENUE: HEALTHY`;
       }
 
       const cbPill = document.getElementById('cbPill');
@@ -387,7 +388,7 @@
         s.cbState === 'OPEN' ? 'open' :
         s.cbState === 'HALF-OPEN' ? 'half-open' : 'closed'
       );
-      cbText.textContent = `CIRCUIT BREAKER: ${s.cbState}`;
+      cbText.textContent = `CB: ${s.cbState}`;
     }
 
     buildGraphData() {

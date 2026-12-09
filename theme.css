@@ -378,24 +378,28 @@ input[type="range"]::-webkit-slider-thumb {
 /* Floating Stage HUD */
 .stage-hud {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 16px;
   right: 16px;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  gap: 14px;
   pointer-events: none;
+  z-index: 5;
 }
 
 .scene-badge {
-  background: rgba(11, 17, 32, 0.86);
+  background: rgba(11, 17, 32, 0.9);
   border: 1px solid var(--border-subtle);
   backdrop-filter: blur(10px);
-  padding: 7px 14px;
+  padding: 6px 13px;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  max-width: 56%;
+  min-width: 0;
 }
 
 .scene-badge .kicker {
@@ -404,49 +408,64 @@ input[type="range"]::-webkit-slider-thumb {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-cyan);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .scene-badge .title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hud-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .revenue-pill {
-  background: rgba(11, 17, 32, 0.9);
+  background: rgba(11, 17, 32, 0.92);
   border: 1px solid rgba(34, 197, 94, 0.35);
-  padding: 7px 13px;
-  border-radius: 10px;
+  padding: 6px 12px;
+  border-radius: 9px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
   font-weight: 700;
   color: #86efac;
+  white-space: nowrap;
+  min-width: 168px;
+  text-align: center;
 }
 
 .revenue-pill.losing {
   border-color: rgba(239, 68, 68, 0.55);
   color: #fca5a5;
-  background: rgba(69, 10, 10, 0.72);
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
+  background: rgba(69, 10, 10, 0.82);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
 }
 
 .cb-pill {
-  background: rgba(11, 17, 32, 0.9);
+  background: rgba(11, 17, 32, 0.92);
   border: 1px solid var(--border-subtle);
-  padding: 7px 13px;
-  border-radius: 10px;
+  padding: 6px 12px;
+  border-radius: 9px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
   font-weight: 700;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
+  white-space: nowrap;
+  min-width: 146px;
 }
 
 .cb-pill .dot {
