@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A5 — Black Friday E-Commerce Cloud Cascading Failure Simulator</title>
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <h1>E-Commerce Cloud Outage Simulator</h1>
+        <span>BLACK FRIDAY · 4-TIER ARCHITECTURE</span>
+      </div>
+
+      <nav class="chapter-bar" aria-label="Story Chapters">
+        <button class="chapter-btn active" data-scene="1">1 · Healthy</button>
+        <button class="chapter-btn" data-scene="2">2 · DB Lock</button>
+        <button class="chapter-btn danger" data-scene="3">3 · Retry Storm</button>
+        <button class="chapter-btn success" data-scene="4">4 · Circuit Breaker</button>
+        <button class="chapter-btn success" data-scene="5">5 · Recovery</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="pauseBtn" class="icon-btn">⏸ Pause [Space]</button>
+        <button id="recordBtn" class="icon-btn" title="Hide sidebar for clean 16:9 OBS recording">🎥 Clean Mode [R]</button>
+      </div>
+    </header>
+
+    <!-- Left Interactive Controls -->
+    <aside class="sidebar">
+      <div class="panel-section">
+        <div class="section-title">
+          <span>Scene Director Note</span>
+          <span>KEYS 1-5</span>
+        </div>
+        <div id="narrativeBox" class="narrative-box"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title"><span>Live Business Impact</span></div>
+        <div class="biz-impact-grid">
+          <div class="biz-card">
+            <small>Orders / Sec</small>
+            <strong id="bizOrders">38/s</strong>
+          </div>
+          <div class="biz-card">
+            <small>Revenue Loss</small>
+            <strong id="bizLoss">$0/min</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title"><span>Traffic & Fault Injection</span></div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Flash Sale Traffic</span>
+            <span id="rpsSliderVal" class="control-value">120 RPS</span>
+          </div>
+          <input id="rpsSlider" type="range" min="40" max="260" step="10" value="120" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Inventory DB Latency</span>
+            <span id="dbSliderVal" class="control-value">20 ms</span>
+          </div>
+          <input id="dbSlider" type="range" min="15" max="1200" step="15" value="20" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <span>Auto-Retry Multiplier</span>
+            <span id="retrySliderVal" class="control-value">1x</span>
+          </div>
+          <input id="retrySlider" type="range" min="1" max="5" step="1" value="1" />
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title"><span>Resilience Patterns</span></div>
+
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <strong>Circuit Breaker</strong>
+            <small>Fail Checkout fast (1ms) to save Storefront</small>
+          </div>
+          <label class="switch">
+            <input id="cbToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <strong>Exponential Backoff + Jitter</strong>
+            <small>Break synchronized retry storms</small>
+          </div>
+          <label class="switch">
+            <input id="jitterToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Visualization Stage -->
+    <main class="stage">
+      <div class="canvas-wrapper">
+        <canvas id="topologyCanvas"></canvas>
+
+        <div class="stage-hud">
+          <div class="scene-badge">
+            <span id="sceneKicker" class="kicker">CHAPTER 1 / BLACK FRIDAY BASELINE</span>
+            <span id="sceneTitle" class="title">E-Commerce Cloud Running Smoothly (120 RPS)</span>
+          </div>
+          <div class="hud-right">
+            <div id="revPill" class="revenue-pill">REVENUE FLOW: HEALTHY</div>
+            <div id="cbPill" class="cb-pill closed">
+              <span class="dot"></span>
+              <span id="cbPillText">CIRCUIT BREAKER: DISABLED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-item"><span class="legend-dot" style="background:#22c55e"></span>Healthy Sync</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>Async Event (Kafka)</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Retry Amplification</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Timeout / Saturated</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#a855f7"></span>Fast-Fail (Circuit Open)</div>
+        </div>
+      </div>
+
+      <!-- Bottom Live Telemetry Charts -->
+      <section class="telemetry-dock">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label">Effective Traffic (Incl. Retries)</span>
+            <span id="valRps" class="metric-number" style="color:#38bdf8">120 RPS</span>
+          </div>
+          <div class="metric-chart-wrap"><canvas id="chartRps"></canvas></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label">Global P99 Latency</span>
+            <span id="valLatency" class="metric-number" style="color:#22c55e">42 ms</span>
+          </div>
+          <div class="metric-chart-wrap"><canvas id="chartLatency"></canvas></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-label">Platform Error Rate</span>
+            <span id="valError" class="metric-number" style="color:#22c55e">0.0%</span>
+          </div>
+          <div class="metric-chart-wrap"><canvas id="chartError"></canvas></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./metrics-chart.js"></script>
+  <script src="./graph-engine.js"></script>
+  <script src="./simulation.js"></script>
+</body>
+</html>
